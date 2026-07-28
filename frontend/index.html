@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PunchPoint — Absensi Verifikasi Wajah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">PP</div>
+      <div>
+        <div class="brand-name">PUNCHPOINT</div>
+        <div class="brand-sub">Absensi dengan verifikasi wajah</div>
+      </div>
+    </div>
+    <div class="clock" id="clockDisplay">--:--:--<span class="date" id="dateDisplay">-</span></div>
+  </header>
+
+  <nav>
+    <button class="active" data-view="absen">Absen</button>
+    <button data-view="daftar">Daftar Wajah</button>
+    <button data-view="riwayat">Riwayat</button>
+  </nav>
+
+  <div class="banner">
+    Frontend ini terhubung ke backend Flask di <code id="apiBaseLabel">http://localhost:5000</code>.
+    Pastikan backend sudah jalan (<code>python app.py</code>) sebelum memakai halaman ini.
+    Kedipan mata dipakai sebagai cek dasar liveness — bukan anti-spoofing tingkat produksi.
+  </div>
+
+  <div class="panel">
+
+    <!-- ABSEN VIEW -->
+    <div class="view active" id="view-absen">
+      <h2>Verifikasi &amp; Absen</h2>
+      <p class="lead">Posisikan wajah di dalam bingkai, lalu tekan mulai. Sistem akan meminta Anda berkedip untuk memastikan ini bukan foto.</p>
+
+      <div class="scanner" id="scannerAbsen">
+        <video id="videoAbsen" autoplay muted playsinline></video>
+        <div class="scan-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="status-chip" id="chipAbsen">Kamera belum aktif</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnStartAbsen">Aktifkan Kamera</button>
+        <button class="btn" id="btnScanAbsen" disabled>Mulai Verifikasi</button>
+      </div>
+
+      <div class="result" id="resultAbsen"></div>
+    </div>
+
+    <!-- DAFTAR VIEW -->
+    <div class="view" id="view-daftar">
+      <h2>Daftarkan Wajah Baru</h2>
+      <p class="lead">Isi data karyawan, aktifkan kamera, lalu ambil 3 sampel wajah dari sedikit sudut berbeda agar pengenalan lebih akurat.</p>
+
+      <div class="field">
+        <label>Nama Karyawan</label>
+        <input type="text" id="inputNama" placeholder="cth. Siti Rahmawati">
+      </div>
+      <div class="field">
+        <label>ID / NIP</label>
+        <input type="text" id="inputId" placeholder="cth. EMP-014">
+      </div>
+
+      <div class="scanner" id="scannerDaftar">
+        <video id="videoDaftar" autoplay muted playsinline></video>
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="status-chip" id="chipDaftar">Kamera belum aktif</div>
+      </div>
+
+      <div class="samples" id="sampleDots">
+        <div class="sample-dot"></div><div class="sample-dot"></div><div class="sample-dot"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnStartDaftar">Aktifkan Kamera</button>
+        <button class="btn" id="btnCaptureSample" disabled>Ambil Sampel Wajah</button>
+        <button class="btn" id="btnSaveEmployee" disabled>Simpan Karyawan</button>
+      </div>
+
+      <div class="result" id="resultDaftar"></div>
+
+      <h2 style="margin-top:30px; font-size:16px;">Karyawan Terdaftar</h2>
+      <div class="roster-list" id="rosterList"></div>
+    </div>
+
+    <!-- RIWAYAT VIEW -->
+    <div class="view" id="view-riwayat">
+      <div class="toolbar">
+        <h2 style="margin:0;">Riwayat Absensi</h2>
+        <input type="text" id="searchLog" placeholder="Cari nama...">
+      </div>
+      <div id="logTableWrap"><div class="loading-note">Memuat data...</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/face-engine.js"></script>
+<script src="js/main.js"></script>
+<script src="js/absen.js"></script>
+<script src="js/daftar.js"></script>
+<script src="js/riwayat.js"></script>
+</body>
+</html>
